@@ -1,0 +1,256 @@
+/* create.css */
+.create-book {
+    color: #f8f9fa;
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 30px 20px;
+    background: rgba(0, 0, 0, 0.576);
+    border-radius: 12px;
+    box-shadow: 0 0px 10px rgb(0, 0, 0);
+}
+
+.form-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Campos que ocupam linha inteira */
+.form-cbook-textarea,
+.form-cbook-button {
+    grid-column: 1 / -1;
+}
+
+/* Estilos gerais para grupos de formulário */
+.form-cbook-text,
+.form-cbook-select,
+.form-cbook-file,
+.form-cbook-date,
+.form-cbook-checkbox,
+.form-cbook-textarea {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-cbook-text label,
+.form-cbook-select label,
+.form-cbook-file label,
+.form-cbook-date label,
+.form-cbook-checkbox label,
+.form-cbook-textarea label {
+    font-weight: 600;
+    color: #f8f9fa;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Inputs de texto e data */
+.form-cbook-text input,
+.form-cbook-date input {
+    padding: 12px 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-cbook-text input:focus,
+.form-cbook-date input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Selects múltiplos */
+.form-cbook-select select[multiple] {
+    min-height: 120px;
+    padding: 12px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    background: #f8f9fa;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-cbook-select select[multiple]:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-cbook-select small {
+    color: #7f8c8d;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* File input customizado */
+.form-cbook-file input[type="file"] {
+    padding: 10px;
+    color: #020202;
+    border: 2px dashed #bdc3c7;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-cbook-file input[type="file"]:hover {
+    border-color: #3498db;
+    background: #e8f4fd;
+}
+
+.form-cbook-file input[type="file"]::file-selector-button {
+    background: #3498db;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.form-cbook-file input[type="file"]::file-selector-button:hover {
+    background: #2980b9;
+}
+
+/* Textarea */
+.form-cbook-textarea textarea {
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+.form-cbook-textarea textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Checkboxes */
+.form-cbook-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.form-cbook-checkbox:hover {
+    background: #e8f4fd;
+    border-color: #3498db;
+}
+
+.form-cbook-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    
+    accent-color: #3498db;
+    cursor: pointer;
+}
+
+.form-cbook-checkbox label {
+    color: #000;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Botão submit */
+.form-cbook-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.form-cbook-button button {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.form-cbook-button button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    background: linear-gradient(135deg, #2980b9, #3498db);
+}
+
+.form-cbook-button button:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .create-book {
+        margin: 10px;
+        padding: 20px 15px;
+    }
+    
+    .form-book {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-cbook-textarea,
+    .form-cbook-button {
+        grid-column: 1;
+    }
+    
+    .form-cbook-select select[multiple] {
+        min-height: 100px;
+    }
+}
+
+/* Estados de validação */
+.form-cbook-text input:invalid:not(:focus),
+.form-cbook-textarea textarea:invalid:not(:focus),
+.form-cbook-date input:invalid:not(:focus) {
+    border-color: #e74c3c;
+}
+
+.form-cbook-text input:valid:not(:focus),
+.form-cbook-textarea textarea:valid:not(:focus),
+.form-cbook-date input:valid:not(:focus) {
+    border-color: #27ae60;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.create-book {
+    animation: fadeIn 0.5s ease-out;
+}

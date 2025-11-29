@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Booksense - Autores
+{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('adminis.static', filename='ad.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="list">
+
+    <!-- Criar autor -->
+    <form action="{{ url_for('adminis.criar_autor') }}" method="POST" class="create-form">
+        <input type="text" name="nome" placeholder="Nome do autor" autocomplete="off" required>
+        <button type="submit">Criar +</button>
+    </form>
+
+    <!-- Barra de Busca -->
+    <form action="{{ url_for('adminis.autores') }}" method="GET" class="search-box">
+        <input 
+            type="text" 
+            name="search" 
+            placeholder="Buscar autor pelo nome..." 
+            value="{{ request.args.get('search', '') }}"
+        >
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>NOME</th>
+            <th>AÇÕES</th>
+        </tr>
+
+        {% for a in autores %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.nome }}</td>
+            <td class="actions">
+
+                <!-- Botão de editar (desabilitado por enquanto) -->
+                <button disabled class="bt">Edit</button>
+
+                <!-- Deletar autor -->
+                <form action="{{ url_for('adminis.delete_actor', id=a.id) }}" method="POST" onsubmit="return confirmarDelete()">
+                    <button type="submit" class="bt-delete">Delete</button>
+                </form>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script>
+function confirmarDelete() {
+    return confirm("Tem certeza que deseja excluir este autor?");
+}
+</script>
+
+{% endblock %}

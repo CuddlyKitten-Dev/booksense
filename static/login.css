@@ -1,0 +1,160 @@
+@import url('var.css');
+
+/* Container geral */
+.login {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.32);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Título dentro do login/signup */
+.login h2 {
+    color: var(--color-font-white);
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px black;
+}
+
+/* Formulário */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Inputs de texto e senha */
+.login-input-text,
+.login-calendar {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #333;
+}
+
+/* Placeholder estilizado */
+.login-input-text::placeholder,
+.login-calendar::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Foco nos inputs */
+.login-input-text:focus,
+.login-calendar:focus {
+    border: 2px solid var(--color-select, #926f4c);
+    box-shadow: 0 0 8px rgba(146, 111, 76, 0.5);
+}
+
+/* Botão principal */
+.login-button {
+    padding: 12px;
+    background-color: var(--color-dark-pri);
+    color: var(--color-font-white);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.5);
+    transition: 0.2s all ease-in-out;
+}
+
+/* Hover e foco do botão */
+.login-button:hover,
+.login-button:focus {
+    background-color: var(--color-dark-sec);
+    transform: translateY(-2px);
+    box-shadow: 4px 6px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Botão de logout/link */
+.btlogout {
+    text-decoration: none;
+    color: #fff;
+    background-color: #862525;
+    padding: 10px 20px;
+    border-radius: 15px;
+    line-height: 45px;
+    margin-right: 20px;
+    font-weight: bold;
+    box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+    transition: 0.2s all ease-in-out;
+}
+
+.btlogout:hover {
+    background-color: #a03030;
+    transform: translateY(-2px);
+}
+
+/* Input de data */
+.login-calendar {
+    max-width: 100%;
+    font-family: 'Arial', sans-serif;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Ícone do calendário */
+.login-calendar::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.4);
+}
+
+/* Responsividade */
+@media (max-width: 450px) {
+    .login {
+        padding: 15px;
+    }
+
+    .login-button,
+    .btlogout {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .login-input-text,
+    .login-calendar {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 330px) {
+    .login {
+        margin: 20px auto;
+        padding: 10px;
+    }
+
+    .login-button,
+    .btlogout {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .login-input-text,
+    .login-calendar {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+.rro {
+    color: #d10a00;
+    margin: 0;
+    margin-bottom: 10px;
+}

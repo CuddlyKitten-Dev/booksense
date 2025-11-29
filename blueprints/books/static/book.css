@@ -1,0 +1,214 @@
+@import url("../../../static/var.css");
+.book-apps,
+.book-sinopse,
+.book-review-area,
+.book-info{
+    display:flex;
+    background-color: rgba(0, 0, 0, 0.279);
+    box-shadow: 0px 0px 20px black;
+    margin: 20px;
+    border-radius: 15px;
+    gap: 10px;
+    padding: 20px;
+
+}
+.book-image-view{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 5px;
+    object-fit: cover;
+    overflow: hidden;
+}
+.book-image-view img{
+    width: 100%;
+    height: 100%;
+}
+.book-info-texts .book-title{
+    color: white;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.51);
+    font-size: x-large;
+    font-weight: bold;
+}
+.book-info-texts .book-autor{
+    color: white;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.51);
+    font-size: small;
+}
+.book-info-texts .book-geners{
+    padding: 5px 0px;
+    display: flex;
+    gap: 5px;
+
+}
+.book-info-texts .book-geners span{
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.51);
+    color: black;
+    background-color: var(--color-pri);
+    padding: 5px;
+    border-radius: 5px;
+}
+.book-app-badge{
+    display: flex;
+    min-width: 125px;
+    font-weight: bold;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    border-radius: 5px;
+    gap:5px;
+    padding: 10px;
+    background-color: var(--color-dark-pri);
+}
+.book-sinopse{
+    
+    color: whitesmoke;
+    flex-direction: column;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.51);
+}
+/* ————————————————
+    ÁREA DE REVIEWS
+——————————————— */
+
+.book-review-area {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px;
+    gap: 20px;
+    box-shadow: 0 0 20px black;
+}
+
+/* Criar review */
+.book-review-maker {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    align-items: flex-start;
+}
+
+/* Foto do usuário */
+.book-image-user {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.book-image-user img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cabeçalho */
+.book-review-header {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+/* Formulário dos reviews */
+.book-review-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Select de estrelas */
+.book-select-stars select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: var(--color-dark-pri);
+    color: #fff;
+    border: none;
+    font-weight: bold;
+}
+
+/* Textarea */
+.book-review-form textarea {
+    resize: none;
+    width: 100%;
+    min-height: 60px;
+    max-height: 200px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 14px;
+    overflow-y: hidden;
+    outline: none;
+}
+
+/* Botão de enviar */
+.book-review-button-submit {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.book-review-button-submit button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--color-pri);
+    color: black;
+    transition: 0.1s ease-in-out;
+}
+
+.book-review-button-submit button:hover {
+    filter: brightness(1.2);
+    transform: scale(1.03);
+}
+
+.book-review-button-submit button:active {
+    transform: scale(0.97);
+}
+
+/* Reviews existentes */
+.book-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.book-review {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: rgba(0,0,0,0.35);
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* Estrelas */
+.book-stars ul {
+    list-style: none;
+    display: flex;
+    gap: 3px;
+    padding: 0;
+    margin: 0;
+}
+.book-stars li {
+    color: gold;
+}
+
+#stars span {
+    font-size: 25px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.3);
+}
+
+#stars span.active {
+    color: gold;
+}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Booksense
+{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static',filename='bok.css' ) }}">
+{% endblock %}
+
+{% block content %}
+    <div class="menu-search">
+        <form action="/menu" method="get">
+            <div class="search-filters">
+                <select name="genero">
+                    <option value="">Todos os gêneros</option>
+                    {% for g in genero %}
+                    <option value="{{ g.id }}" 
+                            {% if genero_selecionado == g.id|string %}selected{% endif %}>
+                        {{ g.nome }}
+                    </option>
+                    {% endfor %}
+                </select>
+                
+                <!-- Select de subgênero -->
+                <select name="subgenero">
+                    <option value="">Todos os subgêneros</option>
+                    {% for sub in subgenero %}
+                    <option value="{{ sub.id }}"
+                            {% if subgenero_selecionado == sub.id|string %}selected{% endif %}>
+                        {{ sub.nome }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="search-area">
+                <input type="search" name="search" id="" autocomplete="off" placeholder="Pesquisar ...">
+                <button type="submit" class="search-button">Buscar</button>
+            </div>
+        </form>
+    </div>
+    <div class="feed-book">
+        {% if livros %}
+            {% for l in livros %}
+            <a href="{{ url_for('books.book_view',livro_id=l.id ) }}" class="card-select">
+                <div class="card-book">
+                    <div class="book-image">
+                        <img src="{{ url_for('static',filename='capes/' + l.image_path ) }}" alt="Capa de {{ l.nome }}">
+                    </div>
+                    <div class="card-book-infos">
+                        <div class="book-title">
+                            <p>{{ l.nome }}</p>
+                        </div>
+                        <div class="book-autor">
+                            <p>Por {{ l.autores }}</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        {% else %}
+            <h1>Não foi encontrado livros pelo nome: {{ search_selecionado }}</h1>
+        {% endif %}
+    </div>
+{% endblock %}

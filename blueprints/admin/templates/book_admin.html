@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}
+    Booksense - Livros
+{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('adminis.static', filename='books.css' ) }}">
+{% endblock %}
+
+{% block content %}
+    <div class="feed">
+        <div class="toolbar">
+            <form action="{{ url_for('adminis.livros') }}" method="GET" class="search-box">
+                <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Buscar livro pelo nome..." 
+                    value="{{ request.args.get('search', '') }}"
+                >
+                <button type="submit">Buscar</button>
+            </form>
+            <a href="{{ url_for('adminis.create_book' ) }}">
+                <button class="bt-create">Criar</button>
+            </a>
+        </div>
+        <div class="feed-list">
+            {% for l in livros %}
+                <div class="feed-book">
+                    <div class="book-image">
+                        {% if l.image_path %}
+                            <img src="{{ url_for('static', filename='capes/' + l.image_path) }}" alt="{{ l.nome }}">
+                        {% else %}
+                            <div class="no-image">Sem imagem</div>
+                        {% endif %}
+                    </div>
+                    <div class="feed-book-info">
+                        <div class="title">
+                            <h2>{{ l.nome }}</h2>
+                        </div>
+                        <div class="info">
+                            <p>Por {{ l.autores or 'Autor desconhecido' }}</p>
+                        </div>
+                        <div class="action-book">
+                            <button class="ed">Edit</button>
+                            <a href="{{ url_for('adminis.delete_book',idbook= l.id ) }}"><button class="del">Del.</button></a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="no-books">
+                    <p>Nenhum livro encontrado.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>    
+{% endblock %}

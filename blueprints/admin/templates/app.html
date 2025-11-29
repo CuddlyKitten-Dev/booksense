@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Booksense - Apps
+{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('adminis.static', filename='ad.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="list">
+
+    <!-- Criar app -->
+    <form action="{{ url_for('adminis.criar_app') }}" method="POST" class="create-form">
+        <input type="text" name="nome" placeholder="Nome do app" autocomplete="off" required>
+        <input type="text" name="url" placeholder="URL do app" autocomplete="off">
+        <button type="submit">Criar +</button>
+    </form>
+
+    <!-- Barra de Busca -->
+    <form action="{{ url_for('adminis.apps') }}" method="GET" class="search-box">
+        <input 
+            type="text" 
+            name="search" 
+            placeholder="Buscar app pelo nome..." 
+            value="{{ request.args.get('search', '') }}"
+        >
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>NOME</th>
+            <th>URL</th>
+            <th>AÇÕES</th>
+        </tr>
+
+        {% for a in apps %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.nome }}</td>
+            <td>
+                {% if a.url %}
+                    <a href="{{ a.url }}" target="_blank" class="app-link">{{ a.url[:30] }}...</a>
+                {% else %}
+                    <span class="no-url">-</span>
+                {% endif %}
+            </td>
+            <td class="actions">
+                <button disabled class="bt">Edit</button>
+                <form action="{{ url_for('adminis.delete_app', id=a.id) }}" method="POST" onsubmit="return confirmarDelete()">
+                    <button type="submit" class="bt-delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script>
+function confirmarDelete() {
+    return confirm("Tem certeza que deseja excluir este app?");
+}
+</script>
+
+{% endblock %}

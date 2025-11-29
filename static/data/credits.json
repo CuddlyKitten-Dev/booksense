@@ -1,0 +1,48 @@
+{
+    "_commnet": "o link precisa ter https:// para ele indentificar que é um link",
+    "pessoas": [
+        {
+            "nome": "Alexandre P. Hörz",
+            "cargo": "Programador",
+            "email": "alexandre.73001@aluno.iffar.edu.br",
+            "link":"",
+            "foto": "../img/image.png"
+        },
+        {
+            "nome": "Gabriel Henrique",
+            "cargo": "---",
+            "email": "---",
+            "link":"",
+            "foto": "../img/outra.png"
+        },
+        {
+            "nome": "Gabriella Seibel",
+            "cargo": "Faz Document.",
+            "email": "---",
+            "link":"",
+            "foto": "../img/outra.png"
+        },
+        {
+            "nome": "Isabela Theis",
+            "cargo": "---",
+            "email": "---",
+            "link":"",
+            "foto": "../img/outra.png"
+        },
+        {
+            "nome": "Karolyne Signorini",
+            "cargo": "Facilitadora",
+            "email": "---",
+            "link":"",
+            "foto": "../img/outra.png"
+        },
+        {
+            "nome":"Bruna Mariano",
+            "cargo":"Design",
+            "email":"---",
+            "link":"",
+            "foto":""
+        }
+        
+    ]
+}

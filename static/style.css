@@ -1,0 +1,216 @@
+@import url('var.css');
+
+.wlcome{
+    color: var(--color-font-white);
+    text-align: center;
+    padding: 25px;
+}
+.container {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Aqui o truque pra o filtro pegar só o fundo */
+.container::before {
+    content: '';
+    position: absolute;
+    inset: -10px; /* Expande 10px pra fora em todos os lados */
+    background: var(--imagem-back) center/cover no-repeat;
+    filter: brightness(0.7) blur(3px);
+    z-index: -1;
+}
+.header{
+    align-items: center;
+    background-color: var(--color-pri);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative; /* ← ADICIONE ISSO */
+    z-index: 1; /* ← E ISSO */
+}
+.header-menu-list{
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    line-height: 35px;
+}
+.menu-columns{
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap:10px
+}
+.menu{
+    background-color: rgba(0, 0, 0, 0.32);
+    padding: 30px 20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-wrap: wrap;
+
+}
+.menu-column{
+    display: flex;
+    
+    flex-direction: column;
+    gap: 10px;
+}
+@media (max-width: 480px) {
+    .menu-button {
+        width: 100%;
+        height: 55px;
+    }
+    .menu-button button{
+        width: 100%;
+    }
+    .menu-column{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+    .menu-columns{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.menu-button{
+    width: 300px;
+    height: 30px;
+}
+.menu-button button{
+    text-shadow: 2px 1.5px 2px #623c18;
+    color: var(--color-font-white);
+    background-color: var(--color-pri);
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+    font-size: 20px;
+    cursor: pointer;
+}
+.menu-button button:hover{
+    background-color: var(--color-select);
+}
+footer{
+    background-color: var(--color-dark-pri);
+    color: var(--color-font-white);
+    height: 100px;
+    display: flex;
+    padding: 20px;
+    justify-content: center;
+}
+.white-title{
+    color: var(--color-font-white);
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.145);
+    padding: 4px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    background-color: var(--color-pri);
+    width: 400px;
+    height: 120px;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 20px black;
+    margin: 5px;
+}
+    
+.image-card-div {
+    grid-row: span 3 / span 3;
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    object-fit: cover;
+    overflow: hidden;
+}
+.image-card-div img{
+    width: 100%;
+    height: 100%;
+}
+
+.div2 {
+    grid-column: span 2 / span 2;
+}
+.div2 a{
+    text-decoration: none;
+    cursor: pointer;
+    color:#111;
+    font-weight: bold;
+}
+
+.div3 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 2;
+}
+.div4 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 3;
+}
+.cards-credits-display{
+    display: flex;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    padding: 20px;
+}
+/* Loader cobrindo tudo enquanto carrega */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111; 
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+/* Quando terminar de carregar */
+body.loaded .loader {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Antes de carregar: invisível e levemente deslocado pra baixo */
+body.loading .container,
+body.loading header,
+body.loading footer {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Depois de carregar: aparece suave */
+body.loaded .container,
+body.loaded header,
+body.loaded footer {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity var(--fade-duration) var(--fade-ease),
+        transform var(--fade-duration) var(--fade-ease);
+}
+.white-text{
+    color: var(--color-font-white);
+}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}
+    Booksense - DashBoard
+{% endblock %}
+{% block content %}
+    <div class="wlcome">
+            <h2>DashBoard</h2>
+        </div>
+        <div class="menu">
+            <div class="menu-columns">
+                <div class="menu-column">
+                    <div class="menu-button">
+                        <a href="{{ url_for('adminis.autores') }}">
+                            <button>Autores</button>
+                        </a>
+                    </div>
+                
+                    <div class="menu-button">
+                        <button>
+                            Avaliações
+                        </button>
+                    </div>
+                
+                
+                </div>
+                
+                <div class="menu-column">
+                    <div class="menu-button">
+                        <a href="{{ url_for('adminis.livros') }}">
+                            <button>
+                                Livros
+                            </button>
+                        </a>
+                    </div>
+                    <div class="menu-button">
+                        <button>
+                            Recomendações
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-button">
+                    <a href="{{ url_for('about') }}">
+                        <button>Sobre</button>
+                    </a>
+
+            </div>
+        </div>
+{% endblock %}

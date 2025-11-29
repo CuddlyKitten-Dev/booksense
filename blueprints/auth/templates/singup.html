@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    BookSense - Sign Up
+{% endblock %}
+
+{% block content %}
+<div class="login">
+    <h2 class="white-text">Sign Up</h2>
+    <form action="/sing" method="post" class="login-form">
+
+        <div class="form-group">
+            <input type="text" name="name" id="name" placeholder="Seu Nome" class="login-input-text" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+            <input type="email" name="email" id="email" placeholder="E-Mail" class="login-input-text" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+            <input type="password" name="password" id="password" placeholder="Senha" class="login-input-text" autocomplete="new-password" required>
+        </div>
+
+        <div class="form-group">
+            <input type="date" name="bday" id="bday" placeholder="Data de Nascimento" class="login-calendar" required>
+        </div>
+
+        <div class="login-links">
+            <span class="white-text">Já tem uma conta? <a href="{{ url_for('auth.login') }}">Entrar</a></span>
+        </div>
+
+        <button type="submit" class="login-button">Criar Conta</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='user.css') }}">
+    {% block style %}
+        
+    {% endblock %}
+    <title>{% block title %}BookSense{% endblock %}</title>
+</head>
+<body class="loading">
+   
+    <header class="header">
+        <div class="header-logo">
+            <h2>
+                <a href="{{ url_for('index') }}" style="text-decoration: none;color:black;">
+                    BookSense
+                </a>
+            </h2>
+        </div>
+        {% if session %}
+            <div class="user-dropdown">
+                <div class="user-trigger">
+                    <div class="user-image">
+                        <img src="{{ url_for('static', filename='icons/' + session.user_image) }}" 
+         onerror="this.onerror=null; this.src='{{ url_for('static', filename='icons/icon (1).webp') }}'"
+         alt="Usuário">
+                    </div>
+                    <span class="user-name">{{ session.user_name[:10] }}{% if session.user_name|length > 10 %}...{% endif %}</span>
+                </div>
+                
+                <div class="dropdown-menu">
+                    {% if session.isAdmin %}
+                        <a href="{{ url_for('adminis.admin_menu') }}" class="dropdown-item">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                        <div class="dropdown-divider"></div>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}" class="dropdown-item logout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </header>
+
+    <div class="container">
+        {% block content %}
+            
+        {% endblock %}
+    </div>
+    <footer>
+        <p>&copy; BookSense 2025</p>
+    </footer>
+    <script>
+    // Quando a página terminar de carregar (imagens, scripts, etc.)
+    window.addEventListener("load", () => {
+      document.body.classList.replace("loading", "loaded");
+    });
+  </script>
+</body>
+</html>

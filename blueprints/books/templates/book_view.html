@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}
+    BookSense - {{ livro.nome }}
+{% endblock %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('books.static',filename='book.css' ) }}">
+{% endblock %}
+
+{% block content %}
+    <div class="book-info">
+        <div class="book-image-view">
+            <img src="{{ url_for('static',filename='capes/'+livro.image_path ) }}" alt="Capa">
+        </div>
+        <div class="book-info-texts">
+            <div class="book-title">
+                <p>{{ livro.nome }}</p>
+            </div>
+            <div class="book-autor">
+                <p>Por {{ livro.autores or 'Autor desconhecido' }}</p>
+            </div>
+            <div class="book-geners">
+                {% if livro.generos %}
+                    {% for genero in livro.generos.split(',') %}
+                        <span>{{ genero }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span>Sem gênero</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="book-apps">
+        <div class="book-app-badge">
+            {% if livro.apps %}
+                {% for app in livro.apps.split(',') %}
+                    <div class="book-app-item">
+                        <div class="book-app-image">
+                            <img src="" alt="{{ app }}">
+                        </div>
+                        <div class="book-app-title">
+                            <p>{{ app }}</p>  <!-- CORRIGIDO: { a } → {{ app }} -->
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Nenhum app disponível</p>
+            {% endif %}
+            
+        </div>
+    </div>
+    <div class="book-sinopse">
+        <p name="booksinopse">{{ livro.sinopse or 'Sinopse não disponível' }}</p>
+    </div>
+    <div class="book-review-area">
+        <div class="book-review-maker">
+            <div class="book-image-user">
+                <img src="" alt="My Userimage">
+            </div>
+            <div class="book-review-header">
+                <div class="book-username">
+                    <p>Me</p>
+                </div>
+            </div>
+            <form action="{{ url_for('books.sandreview') }}" method="post" class="book-review-form">
+                <div class="book-select-stars">
+                    <div id="stars">
+                        <span data-star="1">☆</span>
+                        <span data-star="2">☆</span>
+                        <span data-star="3">☆</span>
+                        <span data-star="4">☆</span>
+                        <span data-star="5">☆</span>
+                    </div>
+                    <input type="hidden" name="stars" id="stars-input">
+                    <input type="hidden" name="id_livro" value="{{ livro.id }}">
+                </div>
+                <div class="book-review-textarea">
+                    <textarea name="review-text" id="" required></textarea>
+                </div>
+                <div class="book-review-button-submit">
+                    <button type="submit">Enviar</button>
+                </div>
+            </form>
+        </div>
+        <div class="book-reviews">
+            {% for r in reviews %}
+                <div class="book-review">
+                <div class="book-image-user">
+                    <img src="" alt="Userimage">
+                </div>
+                <div class="book-review-header">
+                    <div class="book-username">
+                        <p>{{ r.usuario_nome }}</p>
+                    </div>
+                    <div class="book-stars">
+                        <ul>
+                            {% for i in range(5) %}
+                                {% if i < r.estrela %}
+                                    <li>⭐</li>
+                                {% else %}
+                                    <li>☆</li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="book-review-text-ouser">
+                        <p>
+                            {{ r.texto }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        const ta = document.querySelector(".book-review-form textarea");
+
+        ta.addEventListener("input", () => {
+            ta.style.height = "auto";                 // reseta pra calcular certo
+            ta.style.height = `${ta.scrollHeight}px`; // cresce até o conteúdo real
+
+            if (ta.scrollHeight >= 200) {             // passou do limite?
+                ta.style.height = "200px";            // trava no max
+                ta.style.overflowY = "scroll";
+            } else {
+                ta.style.overflowY = "hidden";
+            }
+        });
+        const stars = document.querySelectorAll("#stars span");
+        const input = document.getElementById("stars-input");
+
+        stars.forEach(s => {
+            s.addEventListener("click", () => {
+                input.value = s.dataset.star;
+
+                stars.forEach(st => st.classList.remove("active"));
+                for (let i = 0; i < s.dataset.star; i++) {
+                    stars[i].classList.add("active");
+                }
+            });
+        });
+
+    </script>
+{% endblock %}

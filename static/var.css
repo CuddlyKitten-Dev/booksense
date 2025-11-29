@@ -1,0 +1,21 @@
+@font-face {
+    font-family: 'Cardo';
+    src: url('font/Cardo-Bold/cardo/Cardo-Regular.ttf')bformat('truetype');
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cardo', sans-serif;
+}
+:root{
+    --imagem-back: url('img/image.png');
+    --color-font-white: #f2f2f2;
+    --color-pri: #bf9c79;
+    --color-select: #926f4c;
+    --color-dark-pri: #623c18;
+    --color-dark-sec: #492e14;
+    --fade-duration: 0.6s;
+    --fade-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

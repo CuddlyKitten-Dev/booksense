@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}
+    BookSense - Login
+{% endblock %}
+{% block content %}
+    <div class="login">
+        <h2 class="white-text">Log-in</h2>
+        <form action="/log" method="post" class="login-form">
+            <input type="email" name="email" id="email" placeholder="E-Mail" class="login-input-text" required>
+            <input type="password" name="password" id="password" placeholder="Senha" class="login-input-text" required>
+            {% if error %}
+                <p class="rro">{{ error }}</p>
+            {% endif %}
+            <p class="white-text">Não tem uma conta?<a href="{{ url_for('auth.singup') }}">Criar Usuario</a></p>
+            <button type="submit" class="login-button">Entrar</button>
+
+        </form>
+    </div>
+{% endblock %}

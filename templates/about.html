@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Sobre - BookSense
+{% endblock %}
+{% block content %}
+    <h2 class="white-title">
+        Sobre Nós
+    </h2>
+    
+    <div class="cards-credits-display">
+        {% for pessoa in pessoas %}
+        <div class="card">
+            <div class="image-card-div">
+                <img src="{{ pessoa.foto }}" alt="Foto de {{ pessoa.nome }}">
+            </div>
+            <div class="div2">
+                {% if pessoa.link %}
+                    <a href="{{ pessoa.link }}" target="_blank">Nome: {{ pessoa.nome }}</a>
+                {% else %}
+                    Nome: {{ pessoa.nome }}
+                {% endif %}
+            </div>
+            <div class="div3">Cargo: {{ pessoa.cargo }}</div>
+            <div class="div4">Email: {{ pessoa.email }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    
+{% endblock %}
